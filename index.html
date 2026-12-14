@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>МЕБЕЛЬ ДОМА — Мебель и кухни на заказ по индивидуальным размерам</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Мебель Дома — Фабрика индивидуальной мебели с 2007 года</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body id="page-top">
@@ -11,16 +11,14 @@
     <div class="top-utility">
       <div class="container util-row">
         <div class="city-wrap">
-          <button type="button" class="city-btn" id="city-toggle">📍 Ваш город: <strong id="current-city">Челябинск</strong> ▾</button>
-          <span class="showroom-addr" id="showroom-addr">Шоурум: ул. Комарова, 116, секция 224 • Пн–Вс 10:00–20:00</span>
-          <a class="header-phone" id="header-phone" href="tel:+79085874104">8 908-587-41-04</a>
+          <button type="button" class="city-btn" id="city-toggle">📍 <strong id="current-city">Челябинск</strong> ▾</button>
+          <span class="showroom-addr" id="showroom-addr">ул. Комарова, 116, секция 224</span>
+          <a href="tel:+79991232318" class="header-phone" id="header-phone">+7 (999) 123-23-18</a>
           <div class="city-drop" id="city-drop">
-            <button type="button" data-city="Челябинск" data-phone="8 908-587-41-04" data-tel="+79085874104" data-addr="Шоурум: ул. Комарова, 116, секция 224 • Пн–Вс 10:00–20:00">Челябинск</button>
-            <button type="button" data-city="Москва" data-phone="8 495-128-44-90" data-tel="+74951284490" data-addr="Студия: Ленинградский пр-т, 36, стр. 11 • Пн–Вс 10:00–21:00">Москва</button>
-            <button type="button" data-city="Санкт-Петербург" data-phone="8 812-602-71-15" data-tel="+78126027115" data-addr="Студия: Московский пр-т, 111 • Пн–Вс 10:00–21:00">Санкт-Петербург</button>
-            <button type="button" data-city="Екатеринбург" data-phone="8 343-288-19-40" data-tel="+73432881940" data-addr="Студия: ул. Малышева, 51 • Пн–Вс 10:00–21:00">Екатеринбург</button>
-            <button type="button" data-city="Казань" data-phone="8 843-212-65-30" data-tel="+78432126530" data-addr="Студия: пр-т Ямашева, 46/33 • Пн–Вс 10:00–21:00">Казань</button>
-            <button type="button" data-city="Тюмень" data-phone="8 3452-56-82-10" data-tel="+73452568210" data-addr="Студия: ул. Республики, 143 • Пн–Вс 10:00–20:00">Тюмень</button>
+            <button type="button" data-city="Челябинск" data-addr="ул. Комарова, 116, секция 224" data-phone="+7 (999) 123-23-18" data-tel="+79991232318">Челябинск</button>
+            <button type="button" data-city="Копейск" data-addr="пр. Славы, 8 • выезд дизайнера" data-phone="+7 (999) 123-23-18" data-tel="+79991232318">Копейск</button>
+            <button type="button" data-city="Миасс" data-addr="пр. Автозаводцев, 65 • замер" data-phone="+7 (999) 123-23-18" data-tel="+79991232318">Миасс</button>
+            <button type="button" data-city="Магнитогорск" data-addr="пр. Ленина, 83 • шоурум-партнер" data-phone="+7 (999) 123-23-18" data-tel="+79991232318">Магнитогорск</button>
           </div>
         </div>
         <div class="b2b-links">
@@ -30,122 +28,68 @@
         </div>
       </div>
     </div>
-
     <div class="container nav">
-      <a class="logo" href="#page-top">МЕБЕЛЬ <span>ДОМА</span></a>
+      <a href="#page-top" class="logo">МЕБЕЛЬ <span>ДОМА</span></a>
       <nav class="nav-links">
         <a href="#catalog" data-cat-jump="Кухни">Кухни</a>
         <a href="#catalog" data-cat-jump="Шкафы">Шкафы</a>
         <a href="#production">Производство</a>
         <a href="#portfolio">Портфолио</a>
-        <a href="#cases">Инженерные кейсы</a>
+        <a href="#calculator">Калькулятор</a>
       </nav>
       <div class="head-actions">
-        <button type="button" class="soc-pill" data-open-quiz="Общий расчет">Калькулятор</button>
-        <a class="soc-pill" href="#contacts">Telegram / ВК</a>
-        <button type="button" class="btn-nav" id="open-design-modal">Бесплатный дизайн-проект</button>
+        <a href="#contacts" class="soc-pill">Telegram / ВК</a>
+        <button type="button" class="btn-nav" data-open-quiz="Быстрый расчёт">Рассчитать стоимость</button>
       </div>
     </div>
   </header>
-
   <section class="story-wrap" id="story-wrap">
     <div class="story-sticky">
       <div class="story-bg" id="story-bg"></div>
       <div class="story-vignette"></div>
-
       <div class="container story-hud">
-        <div class="story-stage-1" id="stage-1">
-          <div class="stage-left">
-            <div class="editorial-tag">Скидки до 40% и рассрочка 0% без переплат</div>
-            <h1 class="display-title">ВЫ У СЕБЯ<br />ДОМА</h1>
-            <p class="display-sub">Флагманское производство мебели по индивидуальным размерам. Кухни, шкафы, гардеробные и ванные под геометрию вашей квартиры.</p>
+        <div class="story-stage-1">
+          <div>
+            <span class="editorial-tag">Собственное производство в г. <span class="city-inline">ЧЕЛЯБИНСК</span> с 2007 года</span>
+            <h1 class="display-title">МЕБЕЛЬ ДОМА<br />ПОД ВАШ РАЗМЕР</h1>
+            <p class="display-sub">Кухни, шкафы-купе, гардеробные и мебель для ванной без наценок посредников. Выезд дизайнера с образцами, 3D-проект и рассрочка 0%.</p>
           </div>
           <div class="stage-right-stats">
-            <div class="big-stat">19 <span>лет</span></div>
-            <div class="stat-caption">на рынке • 1 850+ реализованных проектов</div>
+            <div class="big-stat">18<span>+ лет</span></div>
+            <p class="stat-caption">производим корпусную мебель на заказ</p>
             <div class="mini-badges">
-              <div><strong>до 20 лет</strong><span>гарантия</span></div>
               <div><strong>0%</strong><span>рассрочка</span></div>
-              <div><strong>0 ₽</strong><span>выезд замерщика</span></div>
+              <div><strong>14 дней</strong><span>срок цеха</span></div>
+              <div><strong>3 года</strong><span>гарантия</span></div>
             </div>
           </div>
         </div>
-
-        <div class="story-stage-2" id="stage-2">
+        <div class="story-stage-2">
           <div class="glass-story-card">
             <span class="card-kicker">Комплексная меблировка под ключ</span>
-            <p>Разрабатываем интерьер всего дома в едином стиле: кухни, системы хранения, мебель для ванных и мягкие группы с европейской фурнитурой.</p>
+            <p>От замера и разводки розеток до монтажа встроенной техники. Используем австрийские плиты Egger, фасады в эмали и пластике AGT, а также фурнитуру Blum и Hettich.</p>
             <div class="story-specs">
-              <span>• Рассрочка 0% до 24 мес.</span>
-              <span>• Скидка до 40% на столешницы</span>
-              <span>• Изготовление от 14 дней</span>
-              <span>• Сборка и подключение техники</span>
+              <span>• Бесплатный выезд дизайнера</span>
+              <span>• Точность раскроя ЧПУ 0.1 мм</span>
+              <span>• Договор с фиксацией цены</span>
+              <span>• Сборка за 1 рабочий день</span>
             </div>
           </div>
           <div class="story-cta-side">
-            <h3>Бесплатная консультация и 3D-проект вашей мебели</h3>
-            <button type="button" class="btn-solid" data-open-quiz="Индивидуальный проект">Рассчитать стоимость</button>
+            <h3>Узнайте точную стоимость вашей кухни или шкафа за 1 минуту</h3>
+            <button type="button" class="btn-solid" data-open-quiz="Расчёт с первого экрана">Рассчитать стоимость</button>
           </div>
         </div>
-
         <div class="hero-cat-tiles">
-            <a href="#catalog" data-cat-jump="Кухни" class="cat-tile" style="gap:10px;"><img src="https://mebeldoma174.ru" alt="Кухни" style="width:40px;height:40px;flex-shrink:0;object-fit:cover;border-radius:8px;" /><div><strong>Кухни</strong><span>от 80 000 ₽</span></div></a>
-            <a href="#catalog" data-cat-jump="Шкафы" class="cat-tile" style="gap:10px;"><img src="https://mebeldoma174.ru" alt="Шкафы" style="width:40px;height:40px;flex-shrink:0;object-fit:cover;border-radius:8px;" /><div><strong>Шкафы</strong><span>от 64 000 ₽</span></div></a>
-            <a href="#catalog" data-cat-jump="Шкафы" class="cat-tile" style="gap:10px;"><img src="https://mebeldoma174.ru" alt="Гардеробные" style="width:40px;height:40px;flex-shrink:0;object-fit:cover;border-radius:8px;" /><div><strong>Гардеробные</strong><span>под потолок</span></div></a>
-            <a href="#catalog" data-cat-jump="Ванные" class="cat-tile" style="gap:10px;"><img src="https://mebeldoma174.ru" alt="Ванные" style="width:40px;height:40px;flex-shrink:0;object-fit:cover;border-radius:8px;" /><div><strong>Ванные</strong><span>от 42 000 ₽</span></div></a>
-            <a href="#catalog" data-cat-jump="Мягкая мебель" class="cat-tile" style="gap:10px;"><img src="https://mebeldoma174.ru" alt="Мягкая мебель" style="width:40px;height:40px;flex-shrink:0;object-fit:cover;border-radius:8px;" /><div><strong>Мягкая мебель</strong><span>от 58 000 ₽</span></div></a>
-          </div>
+          <a href="#catalog" data-cat-jump="Кухни" class="cat-tile"><img src="https://mebeldoma174.ru" alt="Кухни" /><div><strong>Кухни</strong><span>от 80 000 ₽</span></div></a>
+          <a href="#catalog" data-cat-jump="Шкафы" class="cat-tile"><img src="https://mebeldoma174.ru" alt="Шкафы" /><div><strong>Шкафы</strong><span>от 64 000 ₽</span></div></a>
+          <a href="#catalog" data-cat-jump="Шкафы" class="cat-tile"><img src="https://mebeldoma174.ru" alt="Гардеробные" /><div><strong>Гардеробные</strong><span>под потолок</span></div></a>
+          <a href="#catalog" data-cat-jump="Ванные" class="cat-tile"><img src="https://mebeldoma174.ru" alt="Ванные" /><div><strong>Ванные</strong><span>от 42 000 ₽</span></div></a>
+          <a href="#catalog" data-cat-jump="Мягкая мебель" class="cat-tile"><img src="https://mebeldoma174.ru" alt="Мягкая мебель" /><div><strong>Мягкая мебель</strong><span>от 58 000 ₽</span></div></a>
         </div>
       </div>
-    </section>
-  
-    <section class="section section-white" id="catalog">
-      <div class="container">
-        <div class="sec-head reveal-up">
-          <span class="sec-kicker">Коллекции фабрики</span>
-          <h2>Модели с честной стартовой ценой</h2>
-          <p>Нажмите на любую карточку для открытия галереи и конфигурации материалов, или запустите расчёт под свои размеры.</p>
-        </div>
-  
-        <div class="catalog-controls reveal-up">
-          <div class="cat-tabs" id="cat-tabs">
-            <button type="button" class="pill active" data-cat="Все">Все модели</button>
-            <button type="button" class="pill" data-cat="Кухни">Кухни</button>
-            <button type="button" class="pill" data-cat="Шкафы">Шкафы и гардеробные</button>
-            <button type="button" class="pill" data-cat="Ванные">Ванные</button>
-            <button type="button" class="pill" data-cat="Мягкая мебель">Мягкая мебель</button>
-          </div>
-          <select id="cat-sort" class="sort-select">
-            <option value="default">Сначала новинки</option>
-            <option value="asc">По возрастанию цены</option>
-            <option value="desc">По убыванию цены</option>
-          </select>
-        </div>
-  
-        <div class="material-hint" id="material-hint">Нажмите на тег материала в карточке или откройте карточку модели, чтобы сравнить комплектации.</div>
-        <div class="cards" id="catalog-grid"></div>
-      </div>
-    </section>
-  
-    <section class="section section-dark" id="production">
-      <div class="container">
-        <div class="sec-head reveal-up">
-          <span class="sec-kicker">Производство полного цикла</span>
-          <h2>Собственная фабрика и европейские стандарты</h2>
-          <p>Контролируем каждый этап: от раскроя австрийских плит на станках с ЧПУ до контрольной сборки гарнитура в цеху перед отправкой.</p>
-        </div>
-  
-        <div class="bento-prod reveal-up">
-          <div class="bento-photo">
-            <img src="https://mebeldoma174.ru" alt="Производство и сборка мебели" />
-            <div class="bento-badges">
-              <span><strong>5 цехов</strong>полного цикла</span>
-              <span><strong>0.1 мм</strong>точность ЧПУ</span>
-              <span><strong>14 дней</strong>срок выпуска</span>
-            </div>
-          </div>
-  
-
+    </div>
+  </section>
   <section class="section section-white" id="catalog">
     <div class="container">
       <div class="sec-head reveal-up">
@@ -153,7 +97,6 @@
         <h2>Модели с честной стартовой ценой</h2>
         <p>Нажмите на любую карточку для открытия галереи и конфигурации материалов, или запустите расчёт под свои размеры.</p>
       </div>
-
       <div class="catalog-controls reveal-up">
         <div class="cat-tabs" id="cat-tabs">
           <button type="button" class="pill active" data-cat="Все">Все модели</button>
@@ -168,11 +111,11 @@
           <option value="desc">По убыванию цены</option>
         </select>
       </div>
-
       <div class="material-hint" id="material-hint">Нажмите на тег материала в карточке или откройте карточку модели, чтобы сравнить комплектации.</div>
       <div class="cards" id="catalog-grid"></div>
     </div>
   </section>
+
   <section class="section section-dark" id="production">
     <div class="container">
       <div class="sec-head reveal-up">
@@ -180,184 +123,135 @@
         <h2>Собственная фабрика и европейские стандарты</h2>
         <p>Контролируем каждый этап: от раскроя австрийских плит на станках с ЧПУ до контрольной сборки гарнитура в цеху перед отправкой.</p>
       </div>
-
       <div class="bento-prod reveal-up">
         <div class="bento-photo">
-          <img src="https://mebeldoma174.ru" alt="Цех и станки с ЧПУ Мебель Дома" />
+          <img src="https://mebeldoma174.ru" alt="Производство мебели" />
           <div class="bento-badges">
             <span><strong>5 цехов</strong>полного цикла</span>
             <span><strong>0.1 мм</strong>точность ЧПУ</span>
             <span><strong>14 дней</strong>срок выпуска</span>
           </div>
         </div>
-
         <div class="bento-list">
-          <div class="bento-item">
-            <span>01</span>
-            <div>
-              <strong>Европейские станки с ЧПУ</strong>
-              <p>Автоматизированные обрабатывающие центры исключают сколы и гарантируют идеальную геометрию деталей.</p>
-            </div>
-          </div>
-          <div class="bento-item">
-            <span>02</span>
-            <div>
-              <strong>Кромление PUR-клеем без швов</strong>
-              <p>Влагостойкий полиуретановый шов выдерживает прямой пар от посудомоечной машины и кипяток.</p>
-            </div>
-          </div>
-          <div class="bento-item">
-            <span>03</span>
-            <div>
-              <strong>Фурнитура Blum и Hettich</strong>
-              <p>Оригинальные австрийские и немецкие механизмы с ресурсом более 100 000 циклов открывания.</p>
-            </div>
-          </div>
-          <div class="bento-item no-border">
-            <span>04</span>
-            <div>
-              <strong>Официальная гарантия до 20 лет</strong>
-              <p>Фиксируем сроки изготовления, комплектацию и неизменную стоимость в договоре.</p>
-            </div>
-          </div>
-          <button type="button" class="btn-solid w-full" data-open-design="Запись на экскурсию в производственный цех">Записаться на экскурсию в цех</button>
+          <div class="bento-item"><span>01</span><div><strong>Австрийское ЛДСП Egger и влагостойкие столешницы</strong><p>Экологичный класс эмиссии E1, герметичная обработка торцов полиуретановым клеем PUR — фасады не разбухают от пара и воды.</p></div></div>
+          <div class="bento-item"><span>02</span><div><strong>Немецкая и австрийская фурнитура Blum / Hettich</strong><p>Петли с доводчиками, усиленные ящики полного выдвижения с нагрузкой до 40 кг и скрытые подъёмные механизмы.</p></div></div>
+          <div class="bento-item"><span>03</span><div><strong>Индивидуальная проектировка под коммуникации</strong><p>Аккуратно интегрируем газовые котлы, счётчики, вентшахты и стиральные машины без потери полезного объёма шкафов.</p></div></div>
+          <div class="bento-item no-border"><span>04</span><div><strong>Контрольная сборка и официальная гарантия 3 года</strong><p>Перед отгрузкой каждый модуль проверяется ОТК. Монтаж выполняет штатная бригада фабрики за 1 день.</p></div></div>
         </div>
       </div>
     </div>
   </section>
-
-  <section class="section section-milk" id="compare">
-    <div class="container compare-grid">
-      <div class="reveal-up">
-        <span class="sec-kicker">Реализация под ключ</span>
-        <h2>От пустых стен до продуманной эргономики</h2>
-        <p class="lead-p">Потяните шторку в центре фотографии, чтобы сравнить помещение до ремонта и после установки мебели. Наведите на маркеры для просмотра комплектующих.</p>
-        <div class="cycle-steps">
-          <div><strong>1. Замер</strong><span>Выезд с образцами</span></div>
-          <div><strong>2. 3D-проект</strong><span>Подбор модели и сметы</span></div>
-          <div><strong>3. Цех</strong><span>Точный раскрой ЧПУ</span></div>
-          <div><strong>4. Монтаж</strong><span>Сборка и техника</span></div>
+  <section class="section section-milk" id="before-after">
+    <div class="container">
+      <div class="compare-grid reveal-up">
+        <div>
+          <span class="sec-kicker">Реализация под ключ</span>
+          <h2>От голых стен до готового интерьера</h2>
+          <p class="lead-p">Потяните разделитель на фото влево или вправо, чтобы сравнить черновой ремонт и готовый проект нашей фабрики. Наведите на красные метки для просмотра деталей.</p>
+          <div class="cycle-steps">
+            <div><strong>1. Замер лазерным уровнем</strong><span>Учитываем завалы стен, углы и вывод коммуникаций</span></div>
+            <div><strong>2. 3D-визуализация и смета</strong><span>Фиксируем стоимость и спецификацию в договоре</span></div>
+            <div><strong>3. Производство в цеху</strong><span>Изготовление фасадов и корпусов за 14 дней</span></div>
+            <div><strong>4. Бережный монтаж</strong><span>Установка, врезка мойки и подключение техники</span></div>
+          </div>
         </div>
-      </div>
-
-      <div class="hero-photo-wrap reveal-up" id="ba-wrap">
-        <img src="https://mebeldoma174.ru" alt="Кухня после" />
-        <div class="hotspot" style="top: 28%; right: 22%;"><span>+</span><div class="tip"><strong>Фасады AGT / Эмаль</strong>Влагостойкое покрытие без стыков</div></div>
-        <div class="hotspot" style="top: 56%; right: 32%;"><span>+</span><div class="tip"><strong>Столешница HPL / Камень</strong>Не боится горячего и царапин</div></div>
-        <div class="hotspot" style="bottom: 20%; right: 18%;"><span>+</span><div class="tip"><strong>Фурнитура Blum / Hettich</strong>Плавное закрывание до 100 000 циклов</div></div>
-        <div class="ba-before" id="ba-before">
-          <img src="https://mebeldoma174.ru" alt="До установки" />
+        <div class="hero-photo-wrap" id="ba-wrap">
+          <img src="https://mebeldoma174.ru" alt="Готовый проект" />
+          <div class="ba-before" id="ba-before"><img src="https://mebeldoma174.ru" alt="До ремонта" /></div>
           <span class="ba-tag left">До ремонта</span>
+          <span class="ba-tag right">Готовый проект</span>
+          <div class="ba-line" id="ba-line"><div class="ba-knob">↔</div></div>
+          <button type="button" class="hotspot" style="top:28%;left:62%;">+<span class="tip"><strong>Антресоли под потолок</strong>Увеличивают полезный объём хранения на 35% без зазора сверху.</span></button>
+          <button type="button" class="hotspot" style="top:56%;left:74%;">+<span class="tip"><strong>Профиль Gola и доводчики</strong>Открывание без ручек и бесшумное закрывание всех ящиков.</span></button>
         </div>
-        <span class="ba-tag right">Готовый проект</span>
-        <div class="ba-line" id="ba-line"><div class="ba-knob">↔</div></div>
-        <input type="range" class="ba-slider" id="ba-slider" min="5" max="95" value="50" />
       </div>
     </div>
   </section>
 
-  <section class="section section-white" id="calc">
+  <section class="section section-white" id="calculator">
     <div class="container">
       <div class="sec-head reveal-up">
-        <span class="sec-kicker">Онлайн-калькулятор</span>
-        <h2>Экспресс-смета или пошаговый квиз</h2>
-        <p>Прикиньте стоимость прямо на странице или откройте пошаговый мастер-расчёт с прикреплением плана квартиры.</p>
+        <span class="sec-kicker">Онлайн-смета</span>
+        <h2>Калькулятор стоимости и рассрочки 0%</h2>
+        <p>Выберите тип изделия, планировку, длину гарнитура и материал фасадов — расчёт обновится мгновенно.</p>
       </div>
-
-      <div class="calc-grid">
-        <div class="panel reveal-up">
+      <div class="calc-grid reveal-up">
+        <div class="panel">
           <div class="field-group">
-            <label>1. Категория мебели</label>
+            <label>1. Что проектируем?</label>
             <div class="pills" id="type-pills">
               <button type="button" class="pill active" data-base="32000" data-name="Кухня на заказ">Кухня на заказ</button>
-              <button type="button" class="pill" data-base="24000" data-name="Шкаф-купе / гардеробная">Шкаф / гардеробная</button>
-              <button type="button" class="pill" data-base="21000" data-name="Мебель для ванной">Ванная комната</button>
-              <button type="button" class="pill" data-base="26000" data-name="Диван / кровать на заказ">Мягкая мебель</button>
+              <button type="button" class="pill" data-base="24000" data-name="Шкаф-купе / Гардеробная">Шкаф-купе</button>
+              <button type="button" class="pill" data-base="21000" data-name="Мебель в ванную">Мебель в ванную</button>
             </div>
           </div>
-
           <div class="field-group">
             <label>2. Планировка</label>
             <div class="pills" id="shape-pills">
               <button type="button" class="pill active" data-shape="1.0" data-sname="Прямая">Прямая</button>
-              <button type="button" class="pill" data-shape="1.12" data-sname="Угловая">Угловая</button>
-              <button type="button" class="pill" data-shape="1.24" data-sname="П-образная / с островом">П-образная / с островом</button>
+              <button type="button" class="pill" data-shape="1.15" data-sname="Угловая (Г-образная)">Угловая (Г-образная)</button>
+              <button type="button" class="pill" data-shape="1.28" data-sname="П-образная">П-образная</button>
+              <button type="button" class="pill" data-shape="1.35" data-sname="С островом">С островом</button>
             </div>
           </div>
-
           <div class="field-group">
-            <div class="range-row"><span>3. Длина / ширина (погонные метры)</span><span id="len-val">3.2 м</span></div>
-            <input type="range" id="len-range" min="1.5" max="6.5" step="0.01" value="3.2" />
+            <div class="range-row"><span>3. Общая длина гарнитура</span><span id="len-val">3.2 м</span></div>
+            <input type="range" id="len-range" min="1.5" max="6.5" step="0.1" value="3.2" />
           </div>
-
           <div class="field-group">
-            <label>4. Материал фасадов / отделки</label>
+            <label>4. Материал фасадов</label>
             <div class="pills" id="mat-pills">
-              <button type="button" class="pill active" data-mult="1.0" data-mat="ЛДСП Egger / МДФ Пленка">МДФ / ЛДСП</button>
-              <button type="button" class="pill" data-mult="1.22" data-mat="Пластик AGT / Шпон">Пластик AGT / Шпон</button>
-              <button type="button" class="pill" data-mult="1.38" data-mat="Эмаль / Массив">Эмаль / Массив</button>
+              <button type="button" class="pill active" data-mult="1.0" data-mat="ЛДСП Egger / МДФ Пленка">ЛДСП Egger / Плёнка</button>
+              <button type="button" class="pill" data-mult="1.22" data-mat="Пластик AGT Soft-Touch">Пластик AGT</button>
+              <button type="button" class="pill" data-mult="1.38" data-mat="МДФ Эмаль (7 слоёв)">МДФ Эмаль</button>
+              <button type="button" class="pill" data-mult="1.55" data-mat="Массив дуба / Шпон">Массив / Шпон</button>
             </div>
           </div>
-
           <div class="field-group no-mb">
             <label>5. Фурнитура и доводчики</label>
             <div class="pills" id="fur-pills">
-              <button type="button" class="pill active" data-add="0" data-fur="Стандарт с доводчиками">Стандарт с доводчиками</button>
-              <button type="button" class="pill" data-add="28000" data-fur="Премиум Blum / Hettich">Премиум Blum / Hettich (+28 000 ₽)</button>
+              <button type="button" class="pill active" data-add="0">Стандарт (доводчики)</button>
+              <button type="button" class="pill" data-add="18000">Премиум Blum / Hettich (+18 000 ₽)</button>
             </div>
           </div>
         </div>
-
-        <div class="summary reveal-up">
-          <span class="muted-label">Предварительная смета под ключ:</span>
+        <div class="summary">
+          <span class="muted-label">Предварительная стоимость от фабрики</span>
           <div class="sum-price" id="total-price">102 400 ₽</div>
-          <p class="installment-line" id="installment-line">Или в рассрочку 0%: от 8 530 ₽ / мес. на 12 мес.</p>
-          <p id="sum-desc" class="muted-text">Кухня на заказ • Прямая • 3.2 м • ЛДСП Egger / МДФ Пленка</p>
+          <div class="installment-line" id="installment-line">Или в рассрочку 0%: от 8 533 ₽ / мес. на 12 мес.</div>
+          <p class="muted-text" id="sum-desc">Кухня на заказ • Прямая • 3.2 м • ЛДСП Egger / МДФ Пленка</p>
           <div class="gift-box" id="gift-box">При заказе от 200 000 ₽ — вытяжка LEX GS BLOC G 600 Black в подарок!</div>
-          <button type="button" class="btn-solid w-full" style="margin-bottom: 10px;" data-open-quiz="Точный расчёт с опциями">Открыть пошаговый квиз (4 шага)</button>
-          <input class="input" id="c-name" placeholder="Ваше имя" />
-          <input class="input" id="c-phone" placeholder="Телефон или контакт в Telegram / ВК" />
-          <button type="button" class="btn-outline-sm w-full" style="justify-content:center;padding:12px;" id="send-calc-btn">Зафиксировать расчёт и скидку</button>
-          <p id="calc-msg" class="ok-msg"></p>
+          <input type="text" id="c-phone" class="input" placeholder="Ваш телефон или @telegram" />
+          <button type="button" class="btn-solid w-full" id="send-calc-btn">Зафиксировать смету и скидку</button>
+          <div class="ok-msg" id="calc-msg"></div>
         </div>
       </div>
     </div>
   </section>
-
   <section class="section section-milk" id="ai-preview">
     <div class="container">
-      <div class="sec-head reveal-up">
-        <span class="sec-kicker">AI-визуализация</span>
-        <h2>Примерка оттенков по фото вашей комнаты</h2>
-        <p>Загрузите фото пустой стены или кухни — оцените, как выбранная цветовая гамма и подсветка смотрятся в вашем помещении.</p>
-      </div>
-
-      <div class="ai-grid">
-        <div class="panel reveal-up">
-          <div class="field-group">
-            <label>Шаг 1. Загрузите фото вашей комнаты</label>
-            <input type="file" id="room-upload" accept="image/*" class="input file-inp" />
-          </div>
-          <div class="field-group">
-            <label>Шаг 2. Выберите палитру фасадов</label>
-            <div class="pills" id="color-pills">
-              <button type="button" class="pill active">Сканди Белый</button>
-              <button type="button" class="pill">Теплый Кашемир</button>
-              <button type="button" class="pill">Графит Лофт</button>
-              <button type="button" class="pill">Натуральный Дуб</button>
+      <div class="ai-grid reveal-up">
+        <div>
+          <span class="sec-kicker">Интерактивная примерка</span>
+          <h2>AI-визуализация кухни в вашем интерьере</h2>
+          <p class="lead-p">Загрузите фото вашей комнаты или протестируйте оттенки фасадов и тёплую LED-подсветку рабочей зоны прямо сейчас.</p>
+          <div class="panel" style="margin-top:22px;">
+            <label class="file-box">📷 Загрузить фото своей кухни или комнаты<input type="file" id="room-upload" accept="image/*" /></label>
+            <div class="field-group">
+              <label>Выберите оттенок фасадов:</label>
+              <div class="pills" id="color-pills">
+                <button type="button" class="pill active">Сканди Белый</button>
+                <button type="button" class="pill">Тёплый Кашемир</button>
+                <button type="button" class="pill">Графит Матовый</button>
+                <button type="button" class="pill">Натуральный Дуб</button>
+              </div>
             </div>
-          </div>
-          <div class="field-group no-mb">
-            <label>Шаг 3. Подсветка рабочей зоны</label>
-            <div class="pills" id="top-pills">
-              <button type="button" class="pill active" id="led-toggle">Теплая подсветка: ВКЛ</button>
-            </div>
+            <button type="button" class="pill active" id="led-toggle">Теплая подсветка: ВКЛ</button>
           </div>
         </div>
-
-        <div class="room-stage reveal-up">
+        <div class="room-stage">
           <span class="ai-badge" id="ai-status">AI-визуализация • Сканди Белый</span>
-          <img id="room-img" src="https://mebeldoma174.ru" alt="Примерка палитры" />
+          <img id="room-img" src="https://mebeldoma174.ru" alt="AI примерка" />
         </div>
       </div>
     </div>
@@ -365,210 +259,227 @@
   <section class="section section-white" id="portfolio">
     <div class="container">
       <div class="sec-head reveal-up">
-        <span class="sec-kicker">ПОРТФОЛИО • <span class="city-inline">ЧЕЛЯБИНСК</span></span>
-        <h2>Выполненные проекты и кейсы с дизайнерами</h2>
-        <p>Реальные заказы с итоговой стоимостью, сроками изготовления и оценками клиентов.</p>
+        <span class="sec-kicker">Портфолио фабрики</span>
+        <h2>Реализованные проекты в Челябинске</h2>
+        <p>Каждый гарнитур спроектирован с учётом геометрии стен, высоты потолков и расположения розеток.</p>
       </div>
-
-      <div class="editorial-portfolio" id="portfolio-cards">
-        <article class="port-card port-wide reveal-up">
+      <div class="editorial-portfolio reveal-up">
+        <div class="port-card port-wide">
           <div class="port-img">
-            <span class="project-loc">ЖК Ньютон • Итого: 184 000 ₽</span>
-            <span class="like-pill">♥ 124</span>
-            <img src="https://mebeldoma174.ru" alt="Проект ЖК Ньютон" />
+            <span class="project-loc">ЖК Ньютон • Челябинск</span>
+            <span class="like-pill">♥ 148</span>
+            <img src="https://mebeldoma174.ru" alt="ЖК Ньютон" />
           </div>
           <div class="port-body">
-            <h3>Кухня-гостиная в эмали без ручек с антресолями под потолок</h3>
-            <p>Совместный проект с дизайнером интерьеров: полностью скрыли вентиляционный короб, интегрировали профиль Gola и встроили посудомоечную машину 60 см.</p>
-            <div class="port-foot"><span class="muted-text">Срок: 21 день • Фурнитура Blum</span><button type="button" class="btn-outline-sm" data-open-quiz="Кухня-гостиная в эмали (ЖК Ньютон)">Хочу похожую</button></div>
+            <div>
+              <h3>Кухня с островом в матовой эмали и шпоне дуба</h3>
+              <p>Высота модулей 2750 мм под потолок, скрытая вытяжка в шкафу, столешница из кварцевого агломерата и фурнитура Blum Legrabox.</p>
+            </div>
+            <div class="port-foot">
+              <span class="card-price">248 000 ₽</span>
+              <button type="button" class="btn-outline-sm" data-open-quiz="Проект ЖК Ньютон">Хочу такой расчёт</button>
+            </div>
           </div>
-        </article>
-
-        <article class="port-card reveal-up">
+        </div>
+        <div class="port-card">
           <div class="port-img">
-            <span class="project-loc">ЖК Академ Риверсайд • 142 000 ₽</span>
-            <span class="like-pill">♥ 98</span>
-            <img src="https://mebeldoma174.ru" alt="Проект Академ Риверсайд" />
+            <span class="project-loc">ЖК Академ Риверсайд</span>
+            <span class="like-pill">♥ 94</span>
+            <img src="https://mebeldoma174.ru" alt="ЖК Академ Риверсайд" />
           </div>
           <div class="port-body">
-            <h3>Угловая кухня Лофт + шкаф</h3>
-            <p>Меблировка евродвушки в едином декоре дуба и графитового пластика AGT.</p>
-            <div class="port-foot"><span class="muted-text">Срок: 18 дней</span><button type="button" class="btn-outline-sm" data-open-quiz="Угловая кухня Лофт + шкаф">Хочу похожую</button></div>
+            <div>
+              <h3>Угловая кухня в пластике AGT с профилем Gola</h3>
+              <p>Интегрированный холодильник, посудомоечная машина 600 мм и тёплая светодиодная подсветка рабочей зоны.</p>
+            </div>
+            <div class="port-foot">
+              <span class="card-price">142 000 ₽</span>
+              <button type="button" class="btn-outline-sm" data-open-quiz="Проект ЖК Академ">Рассчитать под себя</button>
+            </div>
           </div>
-        </article>
-
-        <article class="port-card reveal-up">
+        </div>
+        <div class="port-card">
           <div class="port-img">
-            <span class="project-loc">ЖК Парковый • 168 500 ₽</span>
-            <span class="like-pill">♥ 156</span>
-            <img src="https://mebeldoma174.ru" alt="Проект ЖК Парковый" />
+            <span class="project-loc">ЖК Парковый</span>
+            <span class="like-pill">♥ 112</span>
+            <img src="https://mebeldoma174.ru" alt="ЖК Парковый" />
           </div>
           <div class="port-body">
-            <h3>Классик Эмаль для семьи Смирновых</h3>
-            <p>Фрезерованные фасады с тёплой подсветкой рабочей зоны и каменной мойкой.</p>
-            <div class="port-foot"><span class="muted-text">Срок: 19 дней</span><button type="button" class="btn-outline-sm" data-open-design="Выезд на замер (ЖК Парковый)">Заказать замер</button></div>
+            <div>
+              <h3>Встроенный шкаф-купе и гардеробная система</h3>
+              <p>Бесшумные направляющие, пантографы для одежды, выдвижные корзины и зеркальные вставки с фацетом.</p>
+            </div>
+            <div class="port-foot">
+              <span class="card-price">86 000 ₽</span>
+              <button type="button" class="btn-outline-sm" data-open-quiz="Проект ЖК Парковый">Рассчитать шкаф</button>
+            </div>
           </div>
-        </article>
+        </div>
       </div>
     </div>
   </section>
-
   <section class="section section-milk" id="cases">
     <div class="container">
       <div class="sec-head reveal-up">
-        <span class="sec-kicker">Инженерные кейсы и решения</span>
+        <span class="sec-kicker">Инженерный подход</span>
         <h2>Решаем сложные задачи планировки</h2>
-        <p>Нажмите на любой кейс, чтобы посмотреть инженерную схему и способ реализации на вашей кухне.</p>
+        <p>Нажмите на любую карточку, чтобы узнать, как наши технологи проектируют мебель под нестандартные условия.</p>
       </div>
-
-      <div class="cases-grid">
-        <button type="button" class="case-card reveal-up" data-case="0">
-          <span class="case-num">Кейс 01 • Безопасность и эстетика</span>
-          <h3>Прячем газовый котёл и трубы без потери места</h3>
-          <p>Проектируем вентилируемый пенал с быстрым доступом к счётчикам по нормативам.</p>
-          <span class="case-more">Смотреть разбор решения →</span>
+      <div class="cases-grid reveal-up">
+        <button type="button" class="case-card" data-case="0">
+          <span class="case-num">Решение 01</span>
+          <h3>Газовый котёл и трубы внутри кухни</h3>
+          <p>Проектируем пенал с вентиляцией и быстрым доступом к счётчику без потери места.</p>
+          <span class="case-more">Смотреть решение →</span>
         </button>
-
-        <button type="button" class="case-card reveal-up" data-case="1">
-          <span class="case-num">Кейс 02 • Малогабаритки</span>
-          <h3>Маскируем вентиляционную шахту в малогабаритке</h3>
-          <p>Огибаем выступ короба модулями разной глубины, сохраняя единую линию фасадов.</p>
-          <span class="case-more">Смотреть разбор решения →</span>
+        <button type="button" class="case-card" data-case="1">
+          <span class="case-num">Решение 02</span>
+          <h3>Маскировка вентшахты и коробов</h3>
+          <p>Делаем модули переменной глубины в единую ровную линию со столешницей.</p>
+          <span class="case-more">Смотреть решение →</span>
         </button>
-
-        <button type="button" class="case-card reveal-up" data-case="2">
-          <span class="case-num">Кейс 03 • Функциональность</span>
-          <h3>Встраиваем постирочную зону внутрь кухни</h3>
-          <p>Устанавливаем стиральную и сушильную машины в колонну с виброизоляцией.</p>
-          <span class="case-more">Смотреть разбор решения →</span>
+        <button type="button" class="case-card" data-case="2">
+          <span class="case-num">Решение 03</span>
+          <h3>Стиральная и сушильная машины в пенале</h3>
+          <p>Усиленный каркас с виброопорами, шумоизоляцией и скрытым подводом воды.</p>
+          <span class="case-more">Смотреть решение →</span>
         </button>
-
-        <button type="button" class="case-card reveal-up" data-case="3">
-          <span class="case-num">Кейс 04 • Здоровье и комфорт</span>
-          <h3>Эргономика для высокого роста: расчёт высоты столешницы</h3>
-          <p>Подбираем высоту цоколя и корпуса от 86 до 96 см, чтобы спина не уставала.</p>
-          <span class="case-more">Смотреть разбор решения →</span>
+        <button type="button" class="case-card" data-case="3">
+          <span class="case-num">Решение 04</span>
+          <h3>Эргономика под высокий рост</h3>
+          <p>Индивидуальная высота столешницы 91–95 см без нагрузки на поясницу.</p>
+          <span class="case-more">Смотреть решение →</span>
         </button>
       </div>
     </div>
   </section>
 
-  <footer id="contacts">
-    <div class="container footer-grid">
-      <div>
-        <a class="logo footer-logo" href="#page-top">МЕБЕЛЬ <span>ДОМА</span></a>
-        <p class="muted-text" style="margin-top: 10px; max-width: 320px;">Собственное производство кухонь, шкафов-купе, гардеробных и мебели для ванных комнат по индивидуальным размерам.</p>
+  <section class="section section-white" id="free-design">
+    <div class="container">
+      <div class="sec-head reveal-up">
+        <span class="sec-kicker">Выезд мобильной студии</span>
+        <h2>Бесплатный замер и 3D-проект у вас дома</h2>
+        <p>Дизайнер привезёт образцы фасадов, столешниц и фурнитуры, сделает точный замер и подготовит 3 варианта сметы.</p>
       </div>
-      <div>
-        <strong>Шоурум и производство</strong>
-        <p class="muted-text" style="margin-top: 8px;" id="footer-addr">г. Челябинск • Шоурум: ул. Комарова, 116, секция 224 • Пн–Вс 10:00–20:00</p>
-        <p class="muted-text">Тел: <a id="footer-phone" href="tel:+79085874104">8 908-587-41-04</a> • mebeldoma74@mail.ru</p>
+      <div class="design-steps-3 reveal-up">
+        <div><span>Шаг 1</span><h3>Замер и подбор материалов</h3><p class="muted-text">Приложим образцы фасадов к вашим обоям и полу при реальном освещении комнаты.</p></div>
+        <div><span>Шаг 2</span><h3>3D-проект и схема розеток</h3><p class="muted-text">Выдадим точный чертёж для электриков и сантехников до начала ремонта.</p></div>
+        <div><span>Шаг 3</span><h3>Фиксация цены и рассрочка 0%</h3><p class="muted-text">Оформим договор на месте с фиксацией стоимости и сроков производства.</p></div>
       </div>
-      <div>
-        <strong>Мобильная студия на дом</strong>
-        <p class="muted-text" style="margin: 8px 0 12px;">Привезем образцы фасадов, столешниц и фурнитуры к вам домой в удобное время.</p>
-        <button type="button" class="btn-outline-sm" data-open-design="Выезд мобильной студии на дом">Вызвать мобильную студию</button>
+      <div style="margin-top:26px;" class="reveal-up">
+        <button type="button" class="btn-solid" id="open-design-modal">Вызвать дизайнера с образцами бесплатно</button>
       </div>
     </div>
-    <div class="container foot">
-      <span>© 2026 МЕБЕЛЬ ДОМА • Все права защищены</span>
-      <span>Прямая связь: Telegram • ВКонтакте • Телефон</span>
+  </section>
+  <footer id="contacts">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo footer-logo" style="margin-bottom:10px;">МЕБЕЛЬ <span>ДОМА</span></div>
+          <p class="muted-text">Фабрика индивидуальной мебели полного цикла в Челябинске с 2007 года.</p>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:8px;">Шоурум и производство</strong>
+          <p class="muted-text" id="footer-addr">г. Челябинск • ул. Комарова, 116, секция 224</p>
+          <p class="muted-text" style="margin-top:4px;">Ежедневно с 10:00 до 20:00</p>
+        </div>
+        <div>
+          <strong style="display:block;margin-bottom:10px;">Прямая связь с мастером</strong>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <a href="https://t.me" target="_blank" rel="noopener" class="btn-solid" style="padding:9px 16px;font-size:12px;">Telegram @qZangetsu</a>
+            <a href="https://vk.ru" target="_blank" rel="noopener" class="btn-outline-sm" style="color:var(--accent);border-color:var(--accent);">ВКонтакте</a>
+            <a href="tel:+79991232318" class="btn-outline-sm" id="footer-phone" style="font-weight:800;">+7 (999) 123-23-18</a>
+          </div>
+        </div>
+      </div>
+      <div class="foot">
+        <span>© 2007–2026 «Мебель Дома». Все права защищены.</span>
+        <span>Прямая связь: <a href="https://t.me" target="_blank" style="color:var(--accent);font-weight:700;">Telegram</a> • <a href="https://vk.ru" target="_blank" style="color:var(--accent);font-weight:700;">ВКонтакте</a> • <a href="tel:+79991232318" style="color:var(--accent);font-weight:700;">+7 999 123-23-18</a></span>
+      </div>
     </div>
   </footer>
-  <div class="modal-backdrop" id="qv-modal" aria-hidden="true">
-    <div class="modal-card modal-xl" role="dialog">
+
+  <div class="modal-backdrop" id="qv-modal">
+    <div class="modal-card modal-xl">
       <button type="button" class="modal-close" data-close-modal="qv-modal">×</button>
       <div class="qv-grid">
-        <div class="qv-gallery">
-          <div class="qv-main-box"><img id="qv-main-img" src="https://mebeldoma174.ru" alt="Фото модели" /></div>
+        <div>
+          <div class="qv-main-box"><img id="qv-main-img" src="https://mebeldoma174.ru" alt="Модель" /></div>
           <div class="qv-thumbs" id="qv-thumbs"></div>
         </div>
-        <div class="qv-info">
+        <div>
           <span class="sec-kicker" id="qv-cat">Кухни</span>
-          <h2 id="qv-title">Кухня Модерн</h2>
+          <h2 id="qv-title" style="font-size:28px;font-weight:500;margin-bottom:8px;">Кухня Модерн</h2>
           <p class="muted-text" id="qv-desc"></p>
           <div class="qv-price-row">
-            <div><span class="muted-label">Стартовая цена:</span><div class="qv-price" id="qv-price">от 105 000 ₽</div></div>
+            <div><span class="muted-text">Базовая комплектация</span><div class="qv-price" id="qv-price">от 105 000 ₽</div></div>
             <span class="qv-credit" id="qv-credit">Рассрочка 0%: от 8 750 ₽/мес.</span>
           </div>
           <div class="field-group">
             <label>Материал фасадов:</label>
             <div class="pills" id="qv-mats"></div>
-            <p class="mat-benefit" id="qv-mat-benefit"></p>
+            <p class="muted-text" id="qv-mat-benefit" style="margin-top:6px;"></p>
           </div>
           <div class="field-group">
-            <label>Цвет фасада: <strong id="qv-color-name">Сканди Белый</strong></label>
+            <label>Оттенок фасадов: <strong id="qv-color-name">Сканди Белый</strong></label>
             <div class="swatches" id="qv-swatches"></div>
           </div>
           <div class="qv-specs">
-            <div><span>Фурнитура</span><strong>Blum / Hettich</strong></div>
-            <div><span>Столешница</span><strong>Влагостойкий HPL / Камень</strong></div>
-            <div><span>Срок</span><strong>14–21 рабочий день</strong></div>
-            <div><span>Гарантия</span><strong>До 20 лет по договору</strong></div>
+            <div><span class="muted-text">Срок изготовления</span><strong>14 рабочих дней</strong></div>
+            <div><span class="muted-text">Гарантия фабрики</span><strong>36 месяцев по договору</strong></div>
           </div>
-          <button type="button" class="btn-solid w-full" id="qv-to-quiz">Рассчитать модель по моим размерам</button>
+          <button type="button" class="btn-solid w-full" id="qv-to-quiz">Рассчитать эту модель по моим размерам</button>
         </div>
       </div>
     </div>
   </div>
-
-  <div class="modal-backdrop" id="quiz-modal" aria-hidden="true">
-    <div class="modal-card modal-lg" role="dialog">
+  <div class="modal-backdrop" id="quiz-modal">
+    <div class="modal-card modal-lg">
       <button type="button" class="modal-close" data-close-modal="quiz-modal">×</button>
-      <div class="quiz-head">
-        <span class="sec-kicker" id="quiz-model-tag">Расчёт проекта</span>
-        <div class="quiz-progress-row">
-          <span id="quiz-step-label">Шаг 1 из 4</span>
-          <div class="quiz-bar"><div class="quiz-bar-fill" id="quiz-bar-fill" style="width: 25%;"></div></div>
-        </div>
+      <span class="sec-kicker" id="quiz-model-tag">Онлайн-калькулятор фабрики</span>
+      <div style="display:flex;align-items:center;gap:14px;margin:8px 0 18px;font-size:13px;font-weight:700;">
+        <span id="quiz-step-label">Шаг 1 из 4</span>
+        <div style="flex:1;height:6px;background:var(--line);border-radius:99px;overflow:hidden;"><div id="quiz-bar-fill" style="width:25%;height:100%;background:var(--accent);transition:width 0.3s ease;"></div></div>
       </div>
       <div class="quiz-step active" data-step="1">
-        <h3>Выберите форму планировки</h3>
+        <h3 style="font-size:21px;font-weight:500;">1. Выберите форму гарнитура</h3>
         <div class="shape-cards" id="quiz-shapes">
-          <button type="button" class="shape-card active" data-mult="1.0" data-name="Прямая"><span>▬</span><strong>Прямая</strong><small>Вдоль стены</small></button>
-          <button type="button" class="shape-card" data-mult="1.15" data-name="Угловая"><span>┗</span><strong>Угловая</strong><small>Эргономичная</small></button>
-          <button type="button" class="shape-card" data-mult="1.28" data-name="П-образная"><span>⊔</span><strong>П-образная</strong><small>Три стены</small></button>
-          <button type="button" class="shape-card" data-mult="1.36" data-name="С островом"><span>▭▪</span><strong>С островом</strong><small>Кухня-гостиная</small></button>
+          <button type="button" class="shape-card active" data-mult="1.0" data-name="Прямая"><span>━</span><strong>Прямая</strong><small>вдоль одной стены</small></button>
+          <button type="button" class="shape-card" data-mult="1.15" data-name="Угловая"><span>┗</span><strong>Угловая</strong><small>Г-образная</small></button>
+          <button type="button" class="shape-card" data-mult="1.28" data-name="П-образная"><span>⊔</span><strong>П-образная</strong><small>по трём стенам</small></button>
+          <button type="button" class="shape-card" data-mult="1.35" data-name="С островом"><span>⊞</span><strong>С островом</strong><small>для студий и домов</small></button>
         </div>
       </div>
       <div class="quiz-step" data-step="2">
-        <h3>Укажите длину гарнитура</h3>
-        <div class="quiz-range-box">
-          <div class="quiz-big-len" id="quiz-len-val">3.4 м</div>
-          <input type="range" id="quiz-len" min="1.5" max="7.5" step="0.01" value="3.4" />
-          <div class="range-marks"><span>1.5 м</span><span>4.5 м</span><span>7.5 м</span></div>
-        </div>
+        <h3 style="font-size:21px;font-weight:500;margin-bottom:10px;">2. Укажите примерную длину по стенам</h3>
+        <div style="font-size:36px;font-weight:700;color:var(--accent);margin-bottom:10px;" id="quiz-len-val">3.2 м</div>
+        <input type="range" id="quiz-len" min="1.5" max="6.5" step="0.1" value="3.2" />
       </div>
       <div class="quiz-step" data-step="3">
-        <h3>Сегмент и дополнительные опции</h3>
-        <div class="pills" id="quiz-tier" style="margin-bottom: 16px;">
-          <button type="button" class="pill active" data-tmult="1.0" data-tname="Оптима">Оптима</button>
-          <button type="button" class="pill" data-tmult="1.24" data-tname="Комфорт">Комфорт</button>
-          <button type="button" class="pill" data-tmult="1.45" data-tname="Премиум">Премиум</button>
+        <h3 style="font-size:21px;font-weight:500;margin-bottom:12px;">3. Выберите класс материалов и опции</h3>
+        <div class="pills" id="quiz-tier">
+          <button type="button" class="pill active" data-tmult="1.0" data-tname="Оптима">Оптима (ЛДСП / Плёнка)</button>
+          <button type="button" class="pill" data-tmult="1.22" data-tname="Комфорт">Комфорт (Пластик AGT)</button>
+          <button type="button" class="pill" data-tmult="1.38" data-tname="Премиум">Премиум (Эмаль / Blum)</button>
         </div>
         <div class="quiz-checks">
-          <label><input type="checkbox" class="quiz-opt" value="18000" checked /> Доводчики Blum / Hettich (+18 000 ₽)</label>
-          <label><input type="checkbox" class="quiz-opt" value="32000" /> Столешница из камня (+32 000 ₽)</label>
-          <label><input type="checkbox" class="quiz-opt" value="45000" /> Подбор и монтаж техники (+45 000 ₽)</label>
+          <label><input type="checkbox" class="quiz-opt" value="14000" /> Влагостойкая столешница 38 мм (+14 000 ₽)</label>
+          <label><input type="checkbox" class="quiz-opt" value="9500" /> Скрытая LED-подсветка рабочей зоны (+9 500 ₽)</label>
+          <label><input type="checkbox" class="quiz-opt" value="16000" /> Антресольные шкафы под потолок (+16 000 ₽)</label>
         </div>
       </div>
       <div class="quiz-step" data-step="4">
-        <h3>Предварительный расчёт готов</h3>
-        <div class="quiz-result-card">
-          <span class="muted-label" id="quiz-summary-text">Прямая • 3.4 м • Оптима</span>
-          <div class="quiz-range-price" id="quiz-final-price">118 000 — 132 000 ₽</div>
-          <small style="color: var(--green); font-weight: 700;">✓ Включён бесплатный замер и 3D-проект</small>
+        <h3 style="font-size:21px;font-weight:500;margin-bottom:12px;">4. Ваш предварительный расчёт готов</h3>
+        <div style="background:var(--milk);border-radius:14px;padding:18px;margin-bottom:14px;">
+          <span class="muted-text">Ориентировочная стоимость под ключ:</span>
+          <div class="quiz-range-price" id="quiz-final-price">96 000 — 110 000 ₽</div>
+          <p class="muted-text" id="quiz-summary-text">Прямая • 3.2 м • Оптима</p>
         </div>
         <form id="quiz-final-form">
-          <input class="input" id="qf-name" placeholder="Ваше имя" required />
-          <input class="input" id="qf-phone" placeholder="Телефон или Telegram / ВК" required />
-          <label class="file-box">
-            <span>📎 Прикрепить план БТИ или чертёж</span>
-            <input type="file" id="qf-file" accept="image/*,.pdf,.dwg" />
-            <small id="qf-file-name">Файл не выбран</small>
-          </label>
-          <button type="submit" class="btn-solid w-full">Получить расчёт и 3D-проект</button>
-          <p class="ok-msg" id="qf-msg"></p>
+          <input type="text" class="input" placeholder="Ваше имя" required />
+          <input type="text" class="input" placeholder="Телефон или @telegram для отправки 3D-проекта" required />
+          <button type="submit" class="btn-solid w-full">Получить точный расчёт и подарок</button>
+          <div class="ok-msg" id="qf-msg"></div>
         </form>
       </div>
       <div class="quiz-nav">
@@ -577,49 +488,44 @@
       </div>
     </div>
   </div>
-
-  <div class="modal-backdrop" id="design-modal" aria-hidden="true">
-    <div class="modal-card modal-lg" role="dialog">
+  <div class="modal-backdrop" id="design-modal">
+    <div class="modal-card modal-md">
       <button type="button" class="modal-close" data-close-modal="design-modal">×</button>
-      <span class="sec-kicker">Сервис фабрики</span>
-      <h2 style="margin-bottom: 16px;">Запись на замер, 3D-проект или экскурсию в цех</h2>
-      <div class="design-steps-3">
-        <div><span>01</span><strong>Образцы материалов</strong><p>Привезём веера фасадов и столешниц под ваш свет.</p></div>
-        <div><span>02</span><strong>Точный замер</strong><p>Учтём углы стен, коммуникации и розетки.</p></div>
-        <div><span>03</span><strong>3D-проект и смета</strong><p>Покажем визуализацию и зафиксируем цену.</p></div>
-      </div>
-      <form id="dm-form" style="margin-top: 18px;">
-        <input class="input" id="dm-topic" placeholder="Цель обращения" />
-        <input class="input" id="dm-name" placeholder="Ваше имя" required />
-        <input class="input" id="dm-phone" placeholder="Телефон или Telegram / ВК" required />
-        <button type="submit" class="btn-solid w-full">Отправить заявку</button>
-        <p class="ok-msg" id="dm-msg"></p>
+      <span class="sec-kicker">Выезд дизайнера</span>
+      <h2 style="font-size:24px;font-weight:500;margin-bottom:8px;">Бесплатный замер и 3D-проект</h2>
+      <p class="muted-text" style="margin-bottom:16px;">Привезём образцы фасадов и столешниц в удобное для вас время.</p>
+      <form id="dm-form">
+        <input type="text" id="dm-topic" class="input" readonly />
+        <input type="text" class="input" placeholder="Ваше имя" required />
+        <input type="text" class="input" placeholder="Телефон или @telegram" required />
+        <button type="submit" class="btn-solid w-full">Записаться на бесплатный замер</button>
+        <div class="ok-msg" id="dm-msg"></div>
       </form>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="b2b-modal" aria-hidden="true">
-    <div class="modal-card modal-md" role="dialog">
+  <div class="modal-backdrop" id="b2b-modal">
+    <div class="modal-card modal-md">
       <button type="button" class="modal-close" data-close-modal="b2b-modal">×</button>
-      <span class="sec-kicker">Партнёрам</span>
-      <h2 id="b2b-title" style="margin-bottom: 10px;">Дизайнерам интерьеров</h2>
-      <p class="muted-text" id="b2b-desc" style="margin-bottom: 16px;"></p>
+      <span class="sec-kicker">Партнёрская программа</span>
+      <h2 id="b2b-title" style="font-size:24px;font-weight:500;margin-bottom:8px;">Дизайнерам</h2>
+      <p id="b2b-desc" class="muted-text" style="margin-bottom:16px;"></p>
       <form id="b2b-form">
-        <input class="input" id="b2b-name" placeholder="Имя или студия" required />
-        <input class="input" id="b2b-phone" placeholder="Телефон или Telegram / ВК" required />
-        <button type="submit" class="btn-solid w-full">Получить условия</button>
-        <p class="ok-msg" id="b2b-msg"></p>
+        <input type="text" class="input" placeholder="Ваше имя или студия" required />
+        <input type="text" class="input" placeholder="Телефон или @telegram" required />
+        <button type="submit" class="btn-solid w-full">Получить условия сотрудничества</button>
+        <div class="ok-msg" id="b2b-msg"></div>
       </form>
     </div>
   </div>
 
-  <div class="modal-backdrop" id="case-modal" aria-hidden="true">
-    <div class="modal-card modal-md" role="dialog">
+  <div class="modal-backdrop" id="case-modal">
+    <div class="modal-card modal-md">
       <button type="button" class="modal-close" data-close-modal="case-modal">×</button>
-      <span class="sec-kicker" id="cm-tag">Инженерный разбор</span>
-      <h2 id="cm-title" style="margin-bottom: 12px;">Прячем газовый котёл и трубы</h2>
-      <p class="muted-text" id="cm-desc" style="margin-bottom: 18px; font-size: 14px;"></p>
-      <button type="button" class="btn-solid w-full" id="cm-to-quiz">Применить решение в моём проекте</button>
+      <span class="sec-kicker" id="cm-tag">Решение фабрики</span>
+      <h2 id="cm-title" style="font-size:22px;font-weight:500;margin-bottom:10px;"></h2>
+      <p id="cm-desc" class="muted-text" style="margin-bottom:18px;"></p>
+      <button type="button" class="btn-solid w-full" id="cm-to-quiz">Рассчитать проект с этим решением</button>
     </div>
   </div>
 

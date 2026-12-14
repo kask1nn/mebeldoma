@@ -289,4 +289,107 @@
     opacity: 1;
     transform: translateY(0) scale(1);
   }
-                  
+   /* === ФИКС ПЛАШКИ ХАРАКТЕРИСТИК И ОТТЕНКОВ В МОДАЛКЕ === */
+.qv-specs {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+    align-items: start !important;
+  }
+  .qv-specs span {
+    display: block !important;
+    margin-bottom: 4px !important;
+    line-height: 1.3 !important;
+  }
+  .qv-specs strong {
+    display: block !important;
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+  }
+  .qv-main-box img {
+    transition: filter 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease !important;
+  }
+  .swatch.active {
+    box-shadow: 0 0 0 2px var(--accent) !important;
+    transform: scale(1.14) !important;
+  }
+     /* === ФИКС СЛАЙДЕРА ДО/ПОСЛЕ, СМЕНЫ ФОТО И ПОЗИЦИИ ЧАТА === */
+#ba-wrap, #ba-wrap * {
+    user-select: none !important;
+    -webkit-user-select: none !important;
+    -webkit-user-drag: none !important;
+  }
+  .room-stage img, .qv-main-box img {
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease !important;
+  }
+  .md-chat-btn {
+    position: fixed !important;
+    right: 22px !important;
+    bottom: 22px !important;
+    z-index: 140 !important;
+    width: 58px !important;
+    height: 58px !important;
+    border-radius: 50% !important;
+    background: var(--accent) !important;
+    color: #fff !important;
+    border: none !important;
+    cursor: pointer !important;
+    box-shadow: 0 12px 28px rgba(185, 28, 28, 0.38) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 24px !important;
+  }
+  .md-chat-dot {
+    position: absolute !important;
+    top: 3px !important;
+    right: 3px !important;
+    width: 13px !important;
+    height: 13px !important;
+    border-radius: 50% !important;
+    background: #22c55e !important;
+    border: 2px solid #fff !important;
+  }
+  .md-chat-box {
+    position: fixed !important;
+    right: 22px !important;
+    bottom: 92px !important;
+    left: auto !important;
+    z-index: 145 !important;
+    width: 345px !important;
+    max-width: calc(100vw - 32px) !important;
+    background: #fff !important;
+    border-radius: 18px !important;
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.22) !important;
+    overflow: hidden !important;
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+    pointer-events: none;
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .md-chat-box.open {
+    opacity: 1 !important;
+    transform: translateY(0) scale(1) !important;
+    pointer-events: auto !important;
+  }
+  .md-chat-head { background: var(--accent); color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+  .md-chat-log { padding: 14px; height: 220px; overflow-y: auto; background: var(--milk); display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+  .md-msg { max-width: 85%; padding: 9px 12px; border-radius: 12px; line-height: 1.45; }
+  .md-msg.bot { background: #fff; align-self: flex-start; color: var(--text); }
+  .md-msg.user { background: var(--accent); color: #fff; align-self: flex-end; }
+  .md-quick { padding: 8px 12px; display: flex; flex-wrap: wrap; gap: 6px; background: #fff; border-top: 1px solid var(--line); }
+  .md-quick button { background: var(--soft); color: var(--accent); border: none; border-radius: 99px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .md-chat-form { display: flex; border-top: 1px solid var(--line); }
+  .md-chat-form input { flex: 1; border: none; padding: 11px 12px; font-size: 13px; outline: none; }
+  .md-chat-form button[type="submit"] { background: var(--accent); color: #fff; border: none; padding: 0 15px; font-weight: 700; cursor: pointer; }
+/* === ФИКС ПОЗИЦИИ ЧАТА И ЗОННОЙ ПОДСВЕТКИ ШКАФОВ === */
+.md-chat-btn { position: fixed !important; right: 22px !important; bottom: 22px !important; left: auto !important; z-index: 140 !important; width: 58px !important; height: 58px !important; border-radius: 50% !important; background: var(--accent) !important; color: #fff !important; border: none !important; cursor: pointer !important; display: flex !important; align-items: center !important; justify-content: center !important; font-size: 24px !important; }
+.md-chat-box { position: fixed !important; right: 22px !important; bottom: 92px !important; left: auto !important; z-index: 145 !important; width: 345px !important; max-width: calc(100vw - 32px) !important; background: #fff !important; border-radius: 18px !important; box-shadow: 0 24px 54px rgba(0, 0, 0, 0.22) !important; overflow: hidden !important; opacity: 0; transform: translateY(18px) scale(0.95); pointer-events: none; transition: all 0.35s ease; }
+.md-chat-box.open { opacity: 1 !important; transform: translateY(0) scale(1) !important; pointer-events: auto !important; }
+.cabinet-zone-mask { position: absolute; inset: 0; pointer-events: none; z-index: 2; transition: background-color 0.45s ease; mix-blend-mode: multiply; clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%); }
+.md-chat-box { right: 24px !important; left: auto !important; transform: none !important; opacity: 0; pointer-events: none; transition: opacity 0.3s ease !important; }
+.md-chat-box.open { opacity: 1 !important; pointer-events: auto !important; }
+.hotspot .tip { text-align: left !important; line-height: 1.45 !important; font-weight: 400 !important; padding: 12px 14px !important; }
+.hotspot .tip strong { display: block !important; font-weight: 700 !important; margin-bottom: 4px !important; color: #fca5a5 !important; }
+
+              

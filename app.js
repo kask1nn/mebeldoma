@@ -153,13 +153,43 @@
       let activeCat = "Все", activeSort = "default", currentQvModel = models[0], currentQvPrice = 105000;
       const hint = document.getElementById("material-hint");
       let grid = document.getElementById("catalog-grid");
-      if (hint && !grid) {
-        grid = document.createElement("div");
-        grid.id = "catalog-grid";
-        grid.className = "cards";
-        hint.parentNode.appendChild(grid);
+      if (hint && !grid) { grid = document.createElement("div"); grid.id = "catalog-grid"; grid.className = "cards"; hint.parentNode.appendChild(grid); }
+    
+      const qvSpecsBox = document.querySelector(".qv-specs");
+      if (qvSpecsBox) {
+        qvSpecsBox.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--milk);padding:16px;border-radius:12px;margin-bottom:16px;align-items:start;";
+        qvSpecsBox.querySelectorAll("div").forEach(col => {
+          const sp = col.querySelector("span"), st = col.querySelector("strong");
+          if (sp) sp.style.cssText = "display:block;font-size:12px;color:var(--muted);margin-bottom:4px;line-height:1.3;";
+          if (st) st.style.cssText = "display:block;font-size:13px;color:var(--text);line-height:1.35;";
+        });
       }
     
+      const facadePalettes = {
+        "Сканди Белый": { bg: "rgba(255, 255, 255, 0.22)", blend: "soft-light" },
+        "Тёплый Кашемир": { bg: "rgba(214, 192, 170, 0.32)", blend: "multiply" },
+        "Шалфей Матовый": { bg: "rgba(120, 158, 132, 0.36)", blend: "multiply" },
+        "Графит Матовый": { bg: "rgba(45, 52, 64, 0.42)", blend: "multiply" },
+        "Графит Антрацит": { bg: "rgba(45, 52, 64, 0.42)", blend: "multiply" },
+        "Натуральный Дуб": { bg: "rgba(185, 118, 48, 0.34)", blend: "multiply" }
+      };
+    
+    
+      function recolorFacadesOnly(imgEl, label) {
+        if (!imgEl || !imgEl.parentElement) return;
+        const pal = facadePalettes[label];
+        if (!pal) return;
+        const wrap = imgEl.parentElement;
+        wrap.style.position = "relative";
+        let mask = wrap.querySelector(".cabinet-zone-mask");
+        if (!mask) {
+          mask = document.createElement("div");
+          mask.className = "cabinet-zone-mask";
+          wrap.appendChild(mask);
+        }
+        mask.style.mixBlendMode = pal.blend;
+        mask.style.backgroundColor = pal.bg;
+      }
       function openQuickView(model) {
         currentQvModel = model;
         document.getElementById("qv-cat").textContent = model.cat;
@@ -167,11 +197,16 @@
         document.getElementById("qv-desc").textContent = model.desc;
         const mainImg = document.getElementById("qv-main-img");
         mainImg.src = model.imgs[0];
+        const oldMask = document.querySelector(".qv-main-box .cabinet-zone-mask");
+        if (oldMask) oldMask.style.backgroundColor = "transparent";
+    
         const thumbsWrap = document.getElementById("qv-thumbs");
         thumbsWrap.innerHTML = model.imgs.map((src, i) => '<img src="' + src + '" class="' + (i === 0 ? "active" : "") + '" />').join("");
         thumbsWrap.querySelectorAll("img").forEach(img => img.onclick = () => {
           thumbsWrap.querySelectorAll("img").forEach(x => x.classList.remove("active"));
           img.classList.add("active"); mainImg.src = img.src;
+          const m = document.querySelector(".qv-main-box .cabinet-zone-mask");
+          if (m) m.style.backgroundColor = "transparent";
         });
         const matsWrap = document.getElementById("qv-mats");
         matsWrap.innerHTML = model.mats.map((m, i) => '<button type="button" class="pill ' + (i === 0 ? "active" : "") + '" data-mat="' + m + '">' + m + '</button>').join("");
@@ -192,13 +227,14 @@
         swWrap.innerHTML = swatchesList.map((s, i) => '<button type="button" class="swatch ' + (i === 0 ? "active" : "") + '" style="background:' + s.hex + ';" data-cname="' + s.name + '"></button>').join("");
         swWrap.querySelectorAll(".swatch").forEach(s => s.onclick = () => {
           swWrap.querySelectorAll(".swatch").forEach(x => x.classList.remove("active"));
-          s.classList.add("active"); document.getElementById("qv-color-name").textContent = s.dataset.cname;
+          s.classList.add("active");
+          document.getElementById("qv-color-name").textContent = s.dataset.cname;
+          recolorFacadesOnly(mainImg, s.dataset.cname);
         });
         openModal("qv-modal");
       }
       const qvToQuiz = document.getElementById("qv-to-quiz");
       if (qvToQuiz) qvToQuiz.onclick = () => { closeModal("qv-modal"); openQuiz(currentQvModel.name, currentQvPrice); };
-    
       function renderCatalog() {
         if (!grid) return;
         let list = models.filter(m => activeCat === "Все" || m.cat === activeCat);
@@ -236,15 +272,9 @@
           if (tab) tab.click();
         }
       });
-      document.querySelectorAll(".soc-pill").forEach(btn => btn.onclick = (e) => {
-        e.preventDefault();
-        const ft = document.querySelector("footer");
-        if (ft) ft.scrollIntoView({ behavior: "smooth" });
-      });
       const catSort = document.getElementById("cat-sort");
       if (catSort) catSort.onchange = (e) => { activeSort = e.target.value; renderCatalog(); };
       renderCatalog();
-    
       let quizStep = 1, quizBase = 32000, quizShapeMult = 1.0, quizShapeName = "Прямая", quizTierMult = 1.0, quizTierName = "Оптима";
       function updateQuizCalc() {
         const len = parseFloat(document.getElementById("quiz-len").value);
@@ -282,7 +312,6 @@
         b.classList.add("active"); quizTierMult = +b.dataset.tmult; quizTierName = b.dataset.tname; updateQuizCalc();
       });
       document.querySelectorAll(".quiz-opt").forEach(c => c.onchange = updateQuizCalc);
-    
       const qfForm = document.getElementById("quiz-final-form");
       if (qfForm) {
         qfForm.onsubmit = (e) => {
@@ -291,11 +320,11 @@
           setTimeout(() => { closeModal("quiz-modal"); qfForm.reset(); document.getElementById("qf-msg").textContent = ""; }, 1200);
         };
       }
-    
       const baWrap = document.getElementById("ba-wrap"), baBefore = document.getElementById("ba-before"), baLine = document.getElementById("ba-line"), baSlider = document.getElementById("ba-slider");
       if (baWrap && baBefore && baLine) {
         if (baSlider) baSlider.style.display = "none";
         baWrap.style.cursor = "ew-resize";
+        baWrap.querySelectorAll("img").forEach(im => { im.setAttribute("draggable", "false"); im.ondragstart = () => false; });
         let targetPct = 50, currentPct = 50, dragging = false;
         baWrap.addEventListener("pointerdown", (e) => { if (!e.target.closest(".hotspot")) { dragging = true; baWrap.setPointerCapture(e.pointerId); const r = baWrap.getBoundingClientRect(); targetPct = Math.min(Math.max(((e.clientX - r.left) / r.width) * 100, 4), 96); } });
         baWrap.addEventListener("pointermove", (e) => { if (dragging) { const r = baWrap.getBoundingClientRect(); targetPct = Math.min(Math.max(((e.clientX - r.left) / r.width) * 100, 4), 96); } });
@@ -315,7 +344,6 @@
       document.querySelectorAll("#shape-pills .pill").forEach(b => b.onclick = () => { document.querySelectorAll("#shape-pills .pill").forEach(x => x.classList.remove("active")); b.classList.add("active"); shapeMult = +b.dataset.shape; shapeName = b.dataset.sname; updateCalc(parseFloat(document.getElementById("len-range").value)); });
       document.querySelectorAll("#mat-pills .pill").forEach(b => b.onclick = () => { document.querySelectorAll("#mat-pills .pill").forEach(x => x.classList.remove("active")); b.classList.add("active"); mult = +b.dataset.mult; matName = b.dataset.mat; updateCalc(parseFloat(document.getElementById("len-range").value)); });
       document.querySelectorAll("#fur-pills .pill").forEach(b => b.onclick = () => { document.querySelectorAll("#fur-pills .pill").forEach(x => x.classList.remove("active")); b.classList.add("active"); addFur = +b.dataset.add; updateCalc(parseFloat(document.getElementById("len-range").value)); });
-    
       function makeButterRange(inputId, valId, onMove) {
         const inp = document.getElementById(inputId), valEl = document.getElementById(valId);
         if (!inp) return;
@@ -347,79 +375,91 @@
         document.getElementById("calc-msg").textContent = "Смета (" + document.getElementById("total-price").textContent + ") зафиксирована!";
       };
     
-      const roomStage = document.querySelector(".room-stage");
-      const roomImg = document.getElementById("room-img");
+      const roomStage = document.querySelector(".room-stage"), roomImg = document.getElementById("room-img");
       let glowLayer = null;
-      if (roomStage) {
-        glowLayer = document.createElement("div");
-        glowLayer.className = "ai-led-glow";
-        roomStage.appendChild(glowLayer);
-      }
-      document.getElementById("room-upload").onchange = (e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { roomImg.src = ev.target.result; }; r.readAsDataURL(f); };
-      const presets = ["brightness(1.06)", "sepia(0.22) brightness(1.03)", "brightness(0.82) contrast(1.18)", "sepia(0.35) saturate(1.25)"];
-      document.querySelectorAll("#color-pills .pill").forEach((b, idx) => b.onclick = () => {
+      if (roomStage) { glowLayer = document.createElement("div"); glowLayer.className = "ai-led-glow"; roomStage.appendChild(glowLayer); }
+      document.getElementById("room-upload").onchange = (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader(); r.onload = (ev) => { roomImg.src = ev.target.result; const m = roomStage && roomStage.querySelector(".cabinet-zone-mask"); if (m) m.style.backgroundColor = "transparent"; }; r.readAsDataURL(f);
+      };
+      document.querySelectorAll("#color-pills .pill").forEach(b => b.onclick = () => {
         document.querySelectorAll("#color-pills .pill").forEach(x => x.classList.remove("active"));
-        b.classList.add("active"); roomImg.style.filter = presets[idx] || presets[0]; document.getElementById("ai-status").textContent = "AI-визуализация • " + b.textContent;
+        b.classList.add("active");
+        const label = b.textContent.trim();
+        document.getElementById("ai-status").textContent = "AI-визуализация • " + label;
+        recolorFacadesOnly(roomImg, label);
       });
       let ledOn = true;
-      document.getElementById("led-toggle").onclick = function () {
-        ledOn = !ledOn; this.classList.toggle("active", ledOn);
-        this.textContent = "Теплая подсветка: " + (ledOn ? "ВКЛ" : "ВЫКЛ");
-        if (glowLayer) glowLayer.style.opacity = ledOn ? "1" : "0";
-      };
-    
-      let ft = document.querySelector("footer") || document.createElement("footer");
-      ft.id = "contacts";
-      ft.innerHTML =
-        '<div class="container"><div class="footer-grid">' +
-          '<div><div class="logo footer-logo" style="margin-bottom:10px;">МЕБЕЛЬ <span>ДОМА</span></div><p class="muted-text">Фабрика индивидуальной мебели полного цикла в Челябинске с 2007 года.</p></div>' +
-          '<div><strong style="display:block;margin-bottom:8px;">Шоурум и производство</strong><p class="muted-text">г. Челябинск, ул. Комарова, 116, секция 224</p><p class="muted-text" style="margin-top:4px;">Ежедневно с 10:00 до 20:00</p></div>' +
-          '<div><strong style="display:block;margin-bottom:10px;">Прямая связь с мастером</strong><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">' +
-            '<a href="https://t.me" target="_blank" rel="noopener" class="btn-solid" style="padding:9px 16px;font-size:12px;">Telegram @qZangetsu</a>' +
-            '<a href="https://vk.ru" target="_blank" rel="noopener" class="btn-outline-sm" style="color:var(--accent);border-color:var(--accent);">ВКонтакте</a>' +
-            '<a href="tel:+79991232318" class="btn-outline-sm" style="font-weight:800;">+7 (999) 123-23-18</a>' +
-          '</div></div>' +
-        '</div><div class="foot"><span>© 2007–2026 «Мебель Дома». Все права защищены.</span><span>Прямая связь: <a href="https://t.me" target="_blank" style="color:var(--accent);font-weight:700;">Telegram</a> • <a href="https://vk.ru" target="_blank" style="color:var(--accent);font-weight:700;">ВКонтакте</a> • <a href="tel:+79991232318" style="color:var(--accent);font-weight:700;">+7 999 123-23-18</a></span></div></div>';
-      if (!ft.parentElement) document.body.appendChild(ft);
-    
+      document.getElementById("led-toggle").onclick = function () { ledOn = !ledOn; this.classList.toggle("active", ledOn); this.textContent = "Теплая подсветка: " + (ledOn ? "ВКЛ" : "ВЫКЛ"); if (glowLayer) glowLayer.style.opacity = ledOn ? "1" : "0"; };
       document.querySelectorAll(".md-chat-btn, .md-chat-box").forEach(el => el.remove());
-      const chatBtn = document.createElement("button"); chatBtn.className = "md-chat-btn"; chatBtn.innerHTML = '💬<span class="md-chat-dot"></span>';
-      const chatBox = document.createElement("div"); chatBox.className = "md-chat-box";
+      const chatBtn = document.createElement("button");
+      chatBtn.className = "md-chat-btn";
+      chatBtn.innerHTML = '💬<span class="md-chat-dot"></span>';
+    
+      const chatBox = document.createElement("div");
+      chatBox.className = "md-chat-box";
       chatBox.innerHTML =
-        '<div class="md-chat-head"><div><strong style="font-size:14px;display:block;">Галина • Мебель Дома</strong><span style="font-size:11px;opacity:0.9;">AI-дизайнер онлайн</span></div><button type="button" class="js-chat-close" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;line-height:1;">×</button></div>' +
-        '<div class="md-chat-log js-chat-log"><div class="md-msg bot">Здравствуйте! 👋 Помогу подобрать модель, рассчитать рассрочку 0% или подсказать по материалам фасадов.</div></div>' +
-        '<div class="md-quick js-chat-quick"><button type="button" data-q="Как работает рассрочка 0%? 💳">Рассрочка 0%</button><button type="button" data-q="Что лучше: эмаль или пластик? ✨">Сравнить материалы</button><button type="button" data-q="Выезжает ли замерщик бесплатно? 📐">Замер на дом</button></div>' +
-        '<div class="js-emoji-bar" style="display:none;padding:6px 10px;background:#fff;border-top:1px solid var(--line);gap:6px;flex-wrap:wrap;"><button type="button" class="js-em" style="border:none;background:none;font-size:18px;cursor:pointer;">😊</button><button type="button" class="js-em" style="border:none;background:none;font-size:18px;cursor:pointer;">👍</button><button type="button" class="js-em" style="border:none;background:none;font-size:18px;cursor:pointer;">🔥</button><button type="button" class="js-em" style="border:none;background:none;font-size:18px;cursor:pointer;">❤️</button><button type="button" class="js-em" style="border:none;background:none;font-size:18px;cursor:pointer;">🏠</button><button type="button" class="js-em" style="border:none;background:none;font-size:18px;cursor:pointer;">📐</button></div>' +
-        '<div class="js-dots-menu" style="display:none;padding:8px 12px;background:#fff;border-top:1px solid var(--line);justify-content:flex-start;"><button type="button" class="js-chat-clear" style="background:var(--soft);color:var(--accent);border:none;font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;">🗑️ Очистить диалог</button></div>' +
-        '<form class="md-chat-form js-chat-form"><button type="button" class="js-emoji-btn" title="Смайлики" style="background:#fff;color:#57534e;border:none;outline:none;padding:0 6px 0 10px;font-size:18px;cursor:pointer;">😊</button><button type="button" class="js-dots-btn" title="Меню чата" style="background:#fff;color:#57534e;border:none;outline:none;padding:0 6px;font-size:18px;font-weight:800;cursor:pointer;">⋮</button><input type="text" class="js-chat-inp" placeholder="Напишите вопрос..." required /><button type="submit">➤</button></form>';
-      document.body.appendChild(chatBtn); document.body.appendChild(chatBox);
-    
-      const chatLog = chatBox.querySelector(".js-chat-log"), inp = chatBox.querySelector(".js-chat-inp"), emojiBar = chatBox.querySelector(".js-emoji-bar"), dotsMenu = chatBox.querySelector(".js-dots-menu");
-      let wasClosed = false;
-      chatBtn.onclick = () => chatBox.classList.toggle("open");
-      chatBox.querySelector(".js-chat-close").onclick = () => { chatBox.classList.remove("open"); wasClosed = true; };
-      chatBox.querySelector(".js-emoji-btn").onclick = () => { dotsMenu.style.display = "none"; emojiBar.style.display = emojiBar.style.display === "flex" ? "none" : "flex"; };
-      chatBox.querySelector(".js-dots-btn").onclick = () => { emojiBar.style.display = "none"; dotsMenu.style.display = dotsMenu.style.display === "flex" ? "none" : "flex"; };
-      chatBox.querySelector(".js-chat-clear").onclick = () => { chatLog.innerHTML = '<div class="md-msg bot">Диалог очищен ✨ Задайте новый вопрос!</div>'; dotsMenu.style.display = "none"; inp.value = ""; inp.focus(); };
-      chatBox.querySelectorAll(".js-em").forEach(em => em.onclick = () => { inp.value += em.textContent; inp.focus(); });
-      setTimeout(() => { if (!wasClosed && !chatBox.classList.contains("open")) chatBox.classList.add("open"); }, 10000);
-    
-      function sendChat(q) {
-        const u = document.createElement("div"); u.className = "md-msg user"; u.textContent = q; chatLog.appendChild(u); chatLog.scrollTop = chatLog.scrollHeight;
-        setTimeout(() => {
-          const b = document.createElement("div"); b.className = "md-msg bot"; const l = q.toLowerCase();
-          if (l.includes("рассроч")) b.textContent = "Оформляем рассрочку 0% без переплат на 6, 12 или 24 месяца прямо при заключении договора 💳";
-          else if (l.includes("материал") || l.includes("эмал") || l.includes("пластик")) b.textContent = "Пластик AGT максимальный по ударопрочности, а Эмаль даёт любую фрезеровку и 100% влагостойкость ✨";
-          else if (l.includes("замер") || l.includes("выез")) b.textContent = "Дизайнер-замерщик выезжает бесплатно по всему Челябинску с образцами фасадов и столешниц! 📐";
-          else b.textContent = "Спасибо за вопрос! 😊 Напишите нам в Telegram @qZangetsu или позвоните +7 (999) 123-23-18 — ответим за 5 минут.";
-          chatLog.appendChild(b); chatLog.scrollTop = chatLog.scrollHeight;
-        }, 350);
-      }
-      chatBox.querySelectorAll(".js-chat-quick button").forEach(btn => btn.onclick = () => sendChat(btn.dataset.q));
-      chatBox.querySelector(".js-chat-form").onsubmit = (e) => { e.preventDefault(); if (!inp.value.trim()) return; sendChat(inp.value.trim()); inp.value = ""; emojiBar.style.display = "none"; dotsMenu.style.display = "none"; };
-    
-      const revealObs = new IntersectionObserver((entries) => { entries.forEach(e => e.target.classList.toggle("in", e.isIntersecting)); }, { threshold: 0.08 });
-      document.querySelectorAll(".reveal-up").forEach(el => revealObs.observe(el));
-    })();
-    
-                                
+        '<div class="md-chat-head">' +
+          '<div><strong style="font-size:14px;display:block;">Галина • Мебель Дома</strong><span style="font-size:11px;opacity:0.9;">AI-дизайнер онлайн</span></div>' +
+          '<button type="button" class="js-chat-close" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;line-height:1;">×</button>' +
+        '</div>' +
+        '<div class="md-chat-log js-chat-log">' +
+          '<div class="md-msg bot">Здравствуйте! 👋 Помогу подобрать модель, рассчитать рассрочку 0% или подсказать по материалам фасадов.</div>' +
+        '</div>' +
+        '<div class="md-quick js-chat-quick">' +
+          '<button type="button" data-q="Как работает рассрочка 0%? 💳">Рассрочка 0%</button>' +
+          '<button type="button" data-q="Что лучше: эмаль или пластик? ✨">Сравнить материалы</button>' +
+          '<button type="button" data-q="Выезжает ли замерщик бесплатно? 📐">Замер на дом</button>' +
+        '</div>' +
+        '<div class="js-emoji-bar" style="display:none;padding:6px 10px;background:#fff;border-top:1px solid var(--line);gap:6px;flex-wrap:wrap;">' +
+          '<button type="button" class="js-em" style="border:none;background:none;font-size:18px;cursor:pointer;">😊</button>' +
+          '<button type="button" class="js-em" style="border:none;background:none;font-size:18px;cursor:pointer;">👍</button>' +
+          '<button type="button" class="js-em" style="border:none;background:none;font-size:18px;cursor:pointer;">🔥</button>' +
+          '<button type="button" class="js-em" style="border:none;background:none;font-size:18px;cursor:pointer;">❤️</button>' +
+          '<button type="button" class="js-em" style="border:none;background:none;font-size:18px;cursor:pointer;">🏠</button>' +
+          '<button type="button" class="js-em" style="border:none;background:none;font-size:18px;cursor:pointer;">📐</button>' +
+        '</div>' +
+        '<div class="js-dots-menu" style="display:none;padding:8px 12px;background:#fff;border-top:1px solid var(--line);justify-content:flex-start;">' +
+          '<button type="button" class="js-chat-clear" style="background:var(--soft);color:var(--accent);border:none;font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;">🗑️ Очистить диалог</button>' +
+        '</div>' +
+        '<form class="md-chat-form js-chat-form">' +
+          '<button type="button" class="js-emoji-btn" title="Смайлики" style="background:#fff;color:#57534e;border:none;outline:none;padding:0 6px 0 10px;font-size:18px;cursor:pointer;">😊</button>' +
+          '<button type="button" class="js-dots-btn" title="Меню чата" style="background:#fff;color:#57534e;border:none;outline:none;padding:0 6px;font-size:18px;font-weight:800;cursor:pointer;">⋮</button>' +
+          '<input type="text" class="js-chat-inp" placeholder="Напишите вопрос..." required />' +
+          '<button type="submit">➤</button>' +
+        '</form>';
+        document.body.appendChild(chatBtn);
+        document.body.appendChild(chatBox);
+      
+        const chatLog = chatBox.querySelector(".js-chat-log");
+        const inp = chatBox.querySelector(".js-chat-inp");
+        const emojiBar = chatBox.querySelector(".js-emoji-bar");
+        const dotsMenu = chatBox.querySelector(".js-dots-menu");
+        let wasClosed = false;
+      
+        chatBtn.onclick = () => chatBox.classList.toggle("open");
+        chatBox.querySelector(".js-chat-close").onclick = () => { chatBox.classList.remove("open"); wasClosed = true; };
+        chatBox.querySelector(".js-emoji-btn").onclick = () => { dotsMenu.style.display = "none"; emojiBar.style.display = emojiBar.style.display === "flex" ? "none" : "flex"; };
+        chatBox.querySelector(".js-dots-btn").onclick = () => { emojiBar.style.display = "none"; dotsMenu.style.display = dotsMenu.style.display === "flex" ? "none" : "flex"; };
+        chatBox.querySelector(".js-chat-clear").onclick = () => { chatLog.innerHTML = '<div class="md-msg bot">Диалог очищен ✨ Задайте новый вопрос!</div>'; dotsMenu.style.display = "none"; inp.value = ""; inp.focus(); };
+        chatBox.querySelectorAll(".js-em").forEach(em => em.onclick = () => { inp.value += em.textContent; inp.focus(); });
+        setTimeout(() => { if (!wasClosed && !chatBox.classList.contains("open")) chatBox.classList.add("open"); }, 10000);
+      
+        function sendChat(q) {
+          const u = document.createElement("div"); u.className = "md-msg user"; u.textContent = q; chatLog.appendChild(u); chatLog.scrollTop = chatLog.scrollHeight;
+          setTimeout(() => {
+            const b = document.createElement("div"); b.className = "md-msg bot"; const l = q.toLowerCase();
+            if (l.includes("рассроч")) b.textContent = "Оформляем рассрочку 0% без переплат на 6, 12 или 24 месяца прямо при заключении договора 💳";
+            else if (l.includes("материал") || l.includes("эмал") || l.includes("пластик")) b.textContent = "Пластик AGT максимальный по ударопрочности, а Эмаль даёт любую фрезеровку и 100% влагостойкость ✨";
+            else if (l.includes("замер") || l.includes("выез")) b.textContent = "Дизайнер-замерщик выезжает бесплатно по всему Челябинску с образцами фасадов и столешниц! 📐";
+            else b.textContent = "Спасибо за вопрос! 😊 Напишите нам в Telegram @qZangetsu или позвоните +7 (999) 123-23-18 — ответим за 5 минут.";
+            chatLog.appendChild(b); chatLog.scrollTop = chatLog.scrollHeight;
+          }, 350);
+        }
+        chatBox.querySelectorAll(".js-chat-quick button").forEach(btn => btn.onclick = () => sendChat(btn.dataset.q));
+        chatBox.querySelector(".js-chat-form").onsubmit = (e) => { e.preventDefault(); if (!inp.value.trim()) return; sendChat(inp.value.trim()); inp.value = ""; emojiBar.style.display = "none"; dotsMenu.style.display = "none"; };
+      
+        const revealObs = new IntersectionObserver((entries) => { entries.forEach(e => e.target.classList.toggle("in", e.isIntersecting)); }, { threshold: 0.08 });
+        document.querySelectorAll(".reveal-up").forEach(el => revealObs.observe(el));
+      })();
+                                              
