@@ -462,4 +462,9 @@
         const revealObs = new IntersectionObserver((entries) => { entries.forEach(e => e.target.classList.toggle("in", e.isIntersecting)); }, { threshold: 0.08 });
         document.querySelectorAll(".reveal-up").forEach(el => revealObs.observe(el));
       })();
-                                              
+      setTimeout(() => {
+        if (window.innerWidth > 768 && !wasClosed && !chatBox.classList.contains("open")) {
+          chatBox.classList.add("open");
+        }
+      }, 10000);
+                                           
