@@ -391,5 +391,61 @@
 .md-chat-box.open { opacity: 1 !important; pointer-events: auto !important; }
 .hotspot .tip { text-align: left !important; line-height: 1.45 !important; font-weight: 400 !important; padding: 12px 14px !important; }
 .hotspot .tip strong { display: block !important; font-weight: 700 !important; margin-bottom: 4px !important; color: #fca5a5 !important; }
+/* === ПОЛНЫЙ АДАПТИВ ДЛЯ ТЕЛЕФОНОВ (до 768px) === */
+@media (max-width: 768px) {
+  html, body { max-width: 100vw !important; overflow-x: hidden !important; }
+  .container { padding: 0 16px !important; max-width: 100% !important; }
+  
+  /* Шапка на телефоне */
+  .top-utility { height: auto !important; padding: 6px 0 !important; }
+  .util-row { flex-wrap: wrap !important; height: auto !important; justify-content: center !important; gap: 6px 12px !important; }
+  .b2b-links, .showroom-addr, .nav-links { display: none !important; }
+  .nav { height: 58px !important; gap: 8px !important; }
+  .logo { font-size: 16px !important; }
+  .soc-pill { padding: 6px 8px !important; font-size: 11px !important; }
+  .btn-nav { padding: 8px 11px !important; font-size: 11px !important; white-space: nowrap !important; }
+
+  /* Первый экран на телефоне */
+  .story-wrap { height: auto !important; min-height: 100svh !important; }
+  .story-sticky { position: relative !important; height: auto !important; min-height: 100svh !important; padding-top: 115px !important; padding-bottom: 24px !important; }
+  .story-hud { height: auto !important; padding-bottom: 0 !important; }
+  .story-stage-1, .story-stage-2 { position: static !important; opacity: 1 !important; transform: none !important; pointer-events: auto !important; flex-direction: column !important; align-items: flex-start !important; gap: 18px !important; margin-bottom: 20px !important; }
+  .story-stage-2 { display: none !important; }
+  .display-title { font-size: 32px !important; line-height: 1.05 !important; }
+  .display-sub { font-size: 14px !important; }
+  .stage-right-stats { text-align: left !important; width: 100% !important; }
+  .big-stat { font-size: 38px !important; }
+  .mini-badges { justify-content: flex-start !important; flex-wrap: wrap !important; gap: 8px !important; }
+  .mini-badges div { padding: 8px 10px !important; }
+  .hero-cat-tiles { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+  .cat-tile { padding: 8px !important; gap: 8px !important; }
+  .cat-tile strong { font-size: 12px !important; white-space: normal !important; }
+  /* Все секции, сетки и карточки строго в 1 столбец */
+  .section { padding: 52px 0 !important; }
+  .sec-head { margin-bottom: 24px !important; }
+  .sec-head h2, .compare-grid h2 { font-size: 25px !important; }
+  .sec-head p, .lead-p { font-size: 14px !important; }
+  .cards, .bento-prod, .compare-grid, .calc-grid, .ai-grid, .editorial-portfolio, .port-card.port-wide, .cases-grid, .footer-grid, .design-steps-3, .qv-grid, .cycle-steps {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+  .bento-photo, .hero-photo-wrap, .room-stage, .port-wide .port-img { height: 280px !important; min-height: 280px !important; }
+  .bento-badges { grid-template-columns: repeat(3, 1fr) !important; gap: 6px !important; left: 8px !important; right: 8px !important; bottom: 8px !important; }
+  .bento-badges span { padding: 8px 6px !important; font-size: 10px !important; }
+  .bento-badges strong { font-size: 14px !important; }
+  .bento-list, .panel, .summary { padding: 18px !important; }
+  .sum-price, .qv-price, .quiz-range-price { font-size: 28px !important; }
+  .pills { gap: 6px !important; }
+  .pill { padding: 8px 11px !important; font-size: 12px !important; }
+
+  /* Модалки и чат на телефоне */
+  .modal-backdrop { padding: 10px !important; }
+  .modal-card { padding: 20px 16px !important; border-radius: 16px !important; max-height: 90svh !important; }
+  .qv-main-box { height: 220px !important; }
+  .qv-specs { grid-template-columns: 1fr !important; gap: 10px !important; }
+  .shape-cards { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+  .md-chat-btn { right: 14px !important; bottom: 14px !important; width: 52px !important; height: 52px !important; }
+  .md-chat-box { right: 12px !important; left: 12px !important; bottom: 76px !important; width: auto !important; max-width: none !important; }
+}
 
               
