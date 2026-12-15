@@ -243,8 +243,11 @@ footer { background: #fff; border-top: 1px solid var(--line); padding: 48px 0 28
   }
   header.scrolled .nav-links { border-top-color: var(--line) !important; }
   .nav-links::-webkit-scrollbar { display: none; }
+
   .story-wrap { height: auto !important; min-height: 100svh !important; }
-  .story-sticky { position: relative !important; height: auto !important; min-height: auto !important; padding-top: 132px !important; padding-bottom: 18px !important; }
+  .story-sticky { position: relative !important; height: auto !important; min-height: 100svh !important; padding-top: 132px !important; padding-bottom: 18px !important; }
+  .story-bg { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; background-size: cover !important; background-position: center center !important; }
+  .story-vignette { background: linear-gradient(180deg, rgba(16,14,12,0.45) 0%, rgba(16,14,12,0.35) 50%, rgba(16,14,12,0.78) 100%) !important; }
   .story-hud { height: auto !important; padding-bottom: 0 !important; }
   .story-stage-1, .story-stage-2 { position: static !important; opacity: 1 !important; transform: none !important; pointer-events: auto !important; flex-direction: column !important; align-items: flex-start !important; gap: 14px !important; margin-bottom: 16px !important; }
   .story-stage-2 { display: none !important; }
@@ -258,6 +261,7 @@ footer { background: #fff; border-top: 1px solid var(--line); padding: 48px 0 28
   .hero-cat-tiles::-webkit-scrollbar { display: none; }
   .cat-tile { min-width: 148px !important; flex-shrink: 0 !important; scroll-snap-align: start; padding: 8px !important; gap: 8px !important; }
   .cat-tile strong { font-size: 12px !important; white-space: normal !important; }
+
   .section { padding: 38px 0 !important; }
   .sec-head { margin-bottom: 22px !important; }
   .sec-head h2, .compare-grid h2 { font-size: 22px !important; }
